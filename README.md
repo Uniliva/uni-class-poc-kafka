@@ -2,7 +2,23 @@
 
 Proof of Concept de uma aplicação Spring Boot com Kafka e Avro para serialização de mensagens.
 
-## 📋 Requisitos
+## � Fluxograma da Aplicação
+
+A seguir, um fluxo simplificado de como a aplicação processa uma mensagem com schema do Avro e publica no Kafka:
+
+```mermaid
+flowchart LR
+    A[Cliente envia POST /pessoas] --> B[Controller recebe a requisição]
+    B --> C[Service cria o objeto Pessoa]
+    C --> D[Schema Avro define a estrutura]
+    D --> E[Producer serializa a mensagem em Avro]
+    E --> F[Kafka publica no tópico pessoas]
+    F --> G[Consumer/Listener lê a mensagem]
+    G --> H[Deserializa com Avro]
+    H --> I[Processa a informação]
+```
+
+## �📋 Requisitos
 
 - Java 17+
 - Docker e Docker Compose

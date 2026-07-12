@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Pessoa",
+  "namespace": "com.example.avro",
+  "fields": [
+    {"name": "nome", "type": "string"},
+    {"name": "idade", "type": "int"},
+    {"name": "endereco", "type": "string"}
+  ]
+}

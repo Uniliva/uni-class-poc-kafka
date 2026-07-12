@@ -1,0 +1,27 @@
+spring:
+  kafka:
+    # Endereço do broker Kafka (localhost:9092 é a porta padrão)
+    bootstrap-servers: localhost:9092
+    properties:
+      # URL do Schema Registry para armazenar/recuperar esquemas Avro
+      schema.registry.url: http://localhost:8081
+      # Ativa desserialização para classes Java específicas geradas do Avro
+      specific.avro.reader: true
+    producer:
+      # Serializa chaves como strings simples
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # Serializa valores em formato Avro consultando o Schema Registry
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+    consumer:
+      # Identificador do grupo de consumidores (compartilham as mensagens)
+      group-id: poc-group
+      # Inicia do primeiro registro disponível se sem offset registrado
+      auto-offset-reset: earliest
+      # Desserializa chaves como strings simples
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Desserializa valores em formato Avro consultando o Schema Registry
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+app:
+  # Nome do tópico Kafka para enviar/consumir mensagens de pessoas
+  topic: pessoa-topic
